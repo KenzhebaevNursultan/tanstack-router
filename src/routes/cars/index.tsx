@@ -1,4 +1,3 @@
-// /routes/cars/index.tsx
 import { CarsPage } from "@/routesOld/CarsR/routes";
 import { baseUrl } from "@/shared/constants";
 import { createFileRoute } from "@tanstack/react-router";
@@ -15,7 +14,16 @@ export const Route = createFileRoute("/cars/")({
       ? (search.sortBy as CarsSearch["sortBy"])
       : undefined,
   }),
+  // error
+  onError: ({ error }) => {
+    console.error(error);
+  },
 
+  // loading state
+  pendingComponent: () => <div>Loading....</div>,
+
+  // pendingMS
+  // pendingMinMS
   loaderDeps: ({ search }: { search: CarsSearch }) => search,
 
   loader: async ({ deps }: { deps: CarsSearch }) => {
@@ -34,8 +42,19 @@ export const Route = createFileRoute("/cars/")({
     const queryString = params.toString();
     const url = queryString ? `${baseUrl}?${queryString}` : baseUrl;
 
+    const delay = (ms: number) =>
+      new Promise<string[]>((resolve) => {
+        setTimeout(() => {
+          resolve(["Lambo", "Audi", "BMW"]);
+        }, ms);
+      });
+
     const res = await fetch(url);
-    return res.json();
+    const cars = await res.json();
+
+    delay(3000);
+
+    return { cars, carNamesPromise: delay(3000) };
   },
 
   component: CarsPage,

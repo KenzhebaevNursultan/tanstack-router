@@ -6,6 +6,7 @@ import { Toaster } from "@/shared/ui/sonner";
 import { createRouter } from "@tanstack/react-router";
 import type { User } from "@/@types";
 import { routeTree } from "@/routeTree.gen";
+import NotFoundPage from "@/routesOld/NotFound";
 
 export interface RouterContext {
   isAllowed: boolean;
@@ -16,6 +17,8 @@ export interface RouterContext {
 export const router = createRouter({
   routeTree,
   context: { isAllowed: false, logout: () => {}, user: null },
+  defaultNotFoundComponent: NotFoundPage,
+  notFoundMode: "fuzzy",
 });
 
 createRoot(document.getElementById("root")!).render(

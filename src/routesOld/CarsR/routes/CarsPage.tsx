@@ -8,6 +8,8 @@ import CarsFilterBar from "@/modules/Cars/components/CarFilterBar";
 import useFetch from "@/shared/hooks/useFetch";
 import type { CarSortTypes } from "@/@types";
 import {
+  Await,
+  CatchBoundary,
   useLoaderData,
   useNavigate,
   useRouter,
@@ -15,13 +17,20 @@ import {
 } from "@tanstack/react-router";
 import type { CarsSearch } from "@/routes/cars/index";
 
+interface LoadedDataType {
+  cars: Car[];
+  carNamesPromise: Promise<string[]>;
+}
+
 function CarsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCar, setSelectedCar] = useState<Car | null>(null);
   const router = useRouter();
 
   // Получаем данные из loader
-  const cars = useLoaderData({ from: "/cars/" }) as Car[];
+  const { cars, carNamesPromise } = useLoaderData({
+    from: "/cars/",
+  }) as LoadedDataType;
 
   const navigate = useNavigate({ from: "/cars" });
 
@@ -113,6 +122,21 @@ function CarsPage() {
         onCarToggle={handleCarToggle}
         onSortChange={handleSortChange}
       />
+      <CatchBoundary
+        errorComponent={({ error }) => <div>{error.message}</div>}
+        getResetKey={() => "cars"}
+      >
+        <Await promise={carNamesPromise} fallback={<div>Loading...</div>}>
+          {(names) => (
+            <div>
+              {names.map((name) => (
+                <div key={name}>{name}</div>
+              ))}
+            </div>
+          )}
+        </Await>
+      </CatchBoundary>
+
       <CarsTable data={cars ?? []} onDelete={handleDelete} />
 
       <DeleteModal

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@tanstack/react-router";
 
 function NotFoundPage() {
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ function NotFoundPage() {
           </p>
         </div>
         <button
-          onClick={() => navigate(-1)}
+          onClick={() => navigate({ to: "/" })}
           className="inline-flex h-10 items-center rounded-md border border-gray-200 bg-white shadow-sm px-8 text-sm font-medium transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-800 dark:bg-gray-950 dark:hover:bg-gray-800 dark:hover:text-gray-50 dark:focus-visible:ring-gray-300 cursor-pointer"
         >
           Return to website

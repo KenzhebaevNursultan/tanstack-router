@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as CustomErrorRouteImport } from './routes/customError'
 import { Route as CarsRouteImport } from './routes/cars'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
@@ -16,6 +17,11 @@ import { Route as CarsIndexRouteImport } from './routes/cars/index'
 import { Route as CarsCreateRouteImport } from './routes/cars/create'
 import { Route as CarsEditIdRouteImport } from './routes/cars/edit.$id'
 
+const CustomErrorRoute = CustomErrorRouteImport.update({
+  id: '/customError',
+  path: '/customError',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CarsRoute = CarsRouteImport.update({
   id: '/cars',
   path: '/cars',
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/cars': typeof CarsRouteWithChildren
+  '/customError': typeof CustomErrorRoute
   '/cars/create': typeof CarsCreateRoute
   '/cars/': typeof CarsIndexRoute
   '/cars/edit/$id': typeof CarsEditIdRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/customError': typeof CustomErrorRoute
   '/cars/create': typeof CarsCreateRoute
   '/cars': typeof CarsIndexRoute
   '/cars/edit/$id': typeof CarsEditIdRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/cars': typeof CarsRouteWithChildren
+  '/customError': typeof CustomErrorRoute
   '/cars/create': typeof CarsCreateRoute
   '/cars/': typeof CarsIndexRoute
   '/cars/edit/$id': typeof CarsEditIdRoute
@@ -77,16 +86,24 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/cars'
+    | '/customError'
     | '/cars/create'
     | '/cars/'
     | '/cars/edit/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/cars/create' | '/cars' | '/cars/edit/$id'
+  to:
+    | '/'
+    | '/auth'
+    | '/customError'
+    | '/cars/create'
+    | '/cars'
+    | '/cars/edit/$id'
   id:
     | '__root__'
     | '/'
     | '/auth'
     | '/cars'
+    | '/customError'
     | '/cars/create'
     | '/cars/'
     | '/cars/edit/$id'
@@ -96,10 +113,18 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   CarsRoute: typeof CarsRouteWithChildren
+  CustomErrorRoute: typeof CustomErrorRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/customError': {
+      id: '/customError'
+      path: '/customError'
+      fullPath: '/customError'
+      preLoaderRoute: typeof CustomErrorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cars': {
       id: '/cars'
       path: '/cars'
@@ -163,6 +188,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   CarsRoute: CarsRouteWithChildren,
+  CustomErrorRoute: CustomErrorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

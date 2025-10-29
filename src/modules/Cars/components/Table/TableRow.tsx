@@ -20,6 +20,7 @@ const CarsTableRow: FC<CarsTableRowProps> = ({ car, index, onDelete }) => {
           preload="intent"
           preloadDelay={50}
           className="flex items-center justify-center hover:bg-blue-50"
+          // defaultPreloadDelay={1000}
         >
           <Edit className="h-4 w-4 text-blue-500" />
         </Link>
